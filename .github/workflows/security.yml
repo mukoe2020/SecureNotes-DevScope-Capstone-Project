@@ -6,7 +6,9 @@ on:
     branches: [master, develop, "feature/**"]
   pull_request:
     branches: [master, develop]
-
+    
+permissions:
+  contents: read
 jobs:
   security:
     name: Run Security Scans
@@ -29,6 +31,9 @@ jobs:
           pip install -r requirements.txt
           pip install -r requirements-dev.txt
 
+      - name: Run tests
+        run: pytest -v
+
       - name: Run Bandit
         run: bandit -r app/
 
@@ -40,3 +45,17 @@ jobs:
         uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  container-scan:
+    name: Build and scan Docker image
+    runs-on: ubuntu-latest
+    needs: security
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build image
+        run: docker build -t securenotes:${{ github.sha }} .
+      - name: Trivy image scan
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.77.0 image --exit-code 1 --ignore-unfixed \
+            --severity HIGH,CRITICAL securenotes:${{ github.sha }}
