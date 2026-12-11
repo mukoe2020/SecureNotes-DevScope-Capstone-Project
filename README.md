@@ -21,6 +21,18 @@ Rather than introducing multiple advanced technologies at once, the project foll
 - Provision AWS infrastructure using Terraform.
 - Deploy and verify the application in AWS.
 
+### Secret Scanning – Gitleaks
+
+**Tool:** Gitleaks 8.30.1
+
+**Purpose:** Detect accidentally exposed secrets, credentials, API keys and tokens in source code and Git history.
+
+**Scan performed:** The Gitleaks Git scan inspected 4 commits and approximately 12.71 KB of repository content.
+
+**Result:** No leaks found.
+
+**Status:** Passed.
+
 ## Proposed Technology Stack
 
 | Area | Technology | Purpose |
