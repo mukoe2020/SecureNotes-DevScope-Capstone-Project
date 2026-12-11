@@ -90,6 +90,8 @@ Advanced technologies such as Kubernetes, Kyverno, CodeQL, Semgrep, Checkov, OWA
 - Keep cloud infrastructure and resource usage minimal.
 - Remove temporary resources when they are no longer required.
 
+
+
 ## Collaboration
 
 This project is developed collaboratively, with contributors using GitHub branches, pull requests and code reviews to manage changes.
