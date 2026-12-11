@@ -1,6 +1,9 @@
 # Use Python 3.12 as the base image
 FROM python:3.12-slim
 
+# Apply the latest OS security patches
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+
 # Set the working directory inside the container
 WORKDIR /app
 
@@ -12,6 +15,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy application source code
 COPY app/ ./app/
+
+# Run as a non-root user (least privilege)
+RUN useradd --create-home appuser
+USER appuser
 
 # Expose the API port
 EXPOSE 8000

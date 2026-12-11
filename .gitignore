@@ -36,3 +36,4 @@ htmlcov/
 # Python environment backup
 .venv-py310-backup/
 securenotes.db
+trivy-report.txt
