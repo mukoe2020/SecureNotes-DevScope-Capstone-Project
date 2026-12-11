@@ -1,13 +1,12 @@
-
 # SecureNotes – DevSecOps Capstone Project
 
 ## Project Overview
 
-SecureNotes is a Python-based application developed as a DevSecOps capstone project. The project focuses on integrating security practices throughout the software development and delivery lifecycle.
+SecureNotes is a Python-based application developed as a DevSecOps capstone project. The project demonstrates how security practices can be integrated throughout the software development and delivery lifecycle.
 
-The objective is to build a manageable application and implement an automated DevSecOps pipeline that incorporates application testing, security analysis, containerisation, and cloud infrastructure provisioning.
+The objective is to build a manageable application and implement an automated DevSecOps pipeline incorporating application testing, security analysis, containerisation and cloud infrastructure provisioning.
 
-Rather than introducing multiple advanced technologies at once, the project follows a phased approach to establish a functional, secure, and well-documented delivery pipeline.
+The project focuses on understanding and demonstrating essential DevSecOps practices rather than building an unnecessarily complex production system.
 
 ## Project Objectives
 
@@ -21,11 +20,13 @@ Rather than introducing multiple advanced technologies at once, the project foll
 - Provision AWS infrastructure using Terraform.
 - Deploy and verify the application in AWS.
 
-## Proposed Technology Stack
+## Technology Stack
 
 | Area | Technology | Purpose |
 |---|---|---|
-| Programming | Python | Application development |
+| Programming | Python 3.12 | Application development |
+| API Framework | FastAPI | Build REST API endpoints |
+| Database | SQLite | Store application notes |
 | Source Control | Git & GitHub | Version control and collaboration |
 | CI/CD | GitHub Actions | Pipeline automation |
 | Secrets Detection | Gitleaks | Detect exposed credentials |
@@ -37,32 +38,114 @@ Rather than introducing multiple advanced technologies at once, the project foll
 | Infrastructure as Code | Terraform | Define and provision infrastructure |
 | Cloud Platform | AWS | Application deployment |
 
-## Proposed DevSecOps Workflow
+## Application Features
+
+SecureNotes provides a simple REST API for managing personal notes.
+
+Implemented functionality includes:
+
+- Create a note.
+- Retrieve all notes.
+- Retrieve an individual note.
+- Update an existing note.
+- Delete a note.
+- Validate note titles and content.
+- Store notes in an SQLite database.
+
+SQL queries use parameterised inputs to help protect against SQL injection.
+
+## DevSecOps Workflow
 
 1. **Development:** Build the SecureNotes Python API and automated tests.
-2. **Source Control:** Push code to GitHub using branches and pull requests.
-3. **Automated Security Pipeline:** GitHub Actions runs Gitleaks, Bandit, Pytest and pip-audit.
-4. **Containerisation:** Build the Docker image after the required checks pass.
-5. **Container Security:** Use Trivy to scan the Docker image and review findings.
-6. **Infrastructure Provisioning:** Use Terraform to provision the agreed AWS resources.
-7. **Deployment and Verification:** Deploy the application, verify functionality and document results.
+2. **Source Control:** Manage code using Git branches and GitHub.
+3. **Automated Security Pipeline:** GitHub Actions runs Bandit, pip-audit and Gitleaks.
+4. **Application Testing:** Pytest runs automated application tests.
+5. **Containerisation:** Docker builds the SecureNotes application image.
+6. **Container Security:** Trivy scans the Docker image for HIGH and CRITICAL vulnerabilities.
+7. **Infrastructure Provisioning:** Terraform will provision the agreed AWS resources.
+8. **Deployment and Verification:** Deploy the application and verify its functionality in AWS.
 
-## Project Implementation Phases
+## Security Scanning Results
+
+The following tools have been integrated into the project:
+
+| Tool | Purpose | Result |
+|---|---|---|
+| Bandit | Python code security analysis | No issues identified in the application scan |
+| pip-audit | Dependency vulnerability scanning | No known vulnerabilities found in the latest check |
+| Gitleaks | Exposed secret detection | No leaks found in the local repository scan |
+| Trivy | Docker image vulnerability scanning | Integrated into GitHub Actions; findings are reported for review |
+
+### Findings and Limitations
+
+**Bandit:** Scanned the application code and identified no issues.
+
+**pip-audit:** Initially identified vulnerable dependencies in the Python 3.10 environment. The development environment and GitHub Actions workflow were upgraded to Python 3.12. A subsequent dependency audit reported no known vulnerabilities.
+
+**Gitleaks:** The local repository scan covered four commits and approximately 12.71 KB of content. No exposed secrets were detected.
+
+**Trivy:** Integrated into the automated pipeline to scan operating system and library vulnerabilities at HIGH and CRITICAL severity. The current configuration ignores vulnerabilities without available fixes and uses an exit code of 0, meaning findings do not automatically fail the pipeline. Findings still require review.
+
+## Automated CI/CD Pipeline
+
+GitHub Actions automates the project's security and testing workflow.
+
+The pipeline currently performs:
+
+- Bandit Python security analysis.
+- pip-audit dependency vulnerability checks.
+- Gitleaks secret detection.
+- Pytest application tests.
+- Docker image build.
+- Trivy container vulnerability scanning.
+
+The latest recorded GitHub Actions run completed successfully.
+
+A successful pipeline run confirms that the configured workflow completed. It does not necessarily mean that every security scan found zero vulnerabilities.
+
+## Project Implementation Status
 
 ### Phase 1 – Application Foundation
-Develop the Python API, configure dependencies and implement automated tests.
+**Status: Completed**
+
+- Developed the Python FastAPI application.
+- Implemented CRUD operations.
+- Integrated SQLite database storage.
+- Added input validation.
+- Implemented automated application tests.
 
 ### Phase 2 – CI/CD and Automated Security
-Configure GitHub Actions to execute application tests and security checks automatically.
+**Status: Completed**
+
+- Configured GitHub Actions.
+- Integrated Bandit, pip-audit and Gitleaks.
+- Integrated Pytest into the pipeline.
+- Verified successful pipeline execution.
 
 ### Phase 3 – Docker and Container Security
-Containerise the application and integrate Trivy for vulnerability scanning.
+**Status: Implemented**
+
+- Created a Dockerfile.
+- Built the SecureNotes Docker image.
+- Ran and tested the application inside a container.
+- Integrated Trivy image scanning into GitHub Actions.
 
 ### Phase 4 – AWS Infrastructure and Deployment
-Use Terraform to provision the agreed AWS infrastructure and deploy the application.
+**Status: Pending**
+
+- Define AWS infrastructure using Terraform.
+- Provision the required cloud resources.
+- Deploy and verify the application.
+- Apply budget and resource-cleanup controls.
 
 ### Phase 5 – Documentation and Evidence
-Prepare architecture diagrams, pipeline results, security findings, deployment verification and a project walkthrough.
+**Status: In Progress**
+
+- Document implementation decisions.
+- Capture pipeline and security scan results.
+- Prepare architecture diagrams.
+- Document deployment and verification.
+- Prepare a project walkthrough.
 
 ## Expected Deliverables
 
@@ -78,7 +161,7 @@ Prepare architecture diagrams, pipeline results, security findings, deployment v
 
 ## Project Scope
 
-The initial implementation focuses on the essential DevSecOps pipeline.
+The implementation focuses on demonstrating the essential DevSecOps pipeline.
 
 Advanced technologies such as Kubernetes, Kyverno, CodeQL, Semgrep, Checkov, OWASP ZAP, Cosign, Prometheus and Grafana are considered potential future extensions rather than mandatory first-version requirements.
 
@@ -90,19 +173,10 @@ Advanced technologies such as Kubernetes, Kyverno, CodeQL, Semgrep, Checkov, OWA
 - Keep cloud infrastructure and resource usage minimal.
 - Remove temporary resources when they are no longer required.
 
-
-
 ## Collaboration
 
 This project is developed collaboratively, with contributors using GitHub branches, pull requests and code reviews to manage changes.
 
-## Project Status
-
-**Status:** Proposed / Initial Development
-
-This repository will document the implementation journey from application development to a working DevSecOps pipeline and AWS deployment.
-
----
 ## Authors
 
 This project is collaboratively developed by:
@@ -111,5 +185,7 @@ This project is collaboratively developed by:
 - **Nora Kings** – Project Contributor
 
 Both contributors participate in the development, implementation, testing and documentation of the SecureNotes DevSecOps capstone project.
+
+---
 
 **SecureNotes – Integrating Security Throughout the Software Delivery Lifecycle.**
