@@ -20,3 +20,18 @@ htmlcov/
 
 # Operating system
 .DS_Store
+
+# Local database
+*.db
+
+# Python environment backup
+.venv-py310-backup/
+
+# Docker
+.dockerignore
+
+# Local database
+*.db
+
+# Python environment backup
+.venv-py310-backup/
