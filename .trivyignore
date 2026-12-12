@@ -1,0 +1,8 @@
+# Risk acceptance, reviewed 2026-12-12 by Nora kings. Review again by 2027-01-12.
+# Debian base-image CVEs with no fixed package yet. Not used by the app at runtime;
+# container runs as non-root. Remove each entry once Debian ships a fix.
+CVE-2026-76642   # util-linux
+CVE-2026-78408   # util-linux
+CVE-2026-78409   # util-linux
+CVE-2026-78410   # util-linux
+CVE-2026-148636  # perl
