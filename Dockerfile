@@ -16,8 +16,14 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy application source code
 COPY app/ ./app/
 
-# Run as a non-root user (least privilege)
+# Create a non-root user (least privilege)
 RUN useradd --create-home appuser
+
+# Writable folder for the SQLite file, owned by the non-root user.
+# In AWS the rest of the filesystem is read-only; only this folder can be written to.
+RUN mkdir -p /app/data && chown appuser:appuser /app/data
+
+# Run as the non-root user
 USER appuser
 
 # Expose the API port
