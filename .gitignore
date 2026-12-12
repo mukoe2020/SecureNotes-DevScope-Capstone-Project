@@ -37,3 +37,8 @@ htmlcov/
 .venv-py310-backup/
 securenotes.db
 trivy-report.txt
+securenotes.db
+trivy-report.txt
+.terraform/
+*.tfstate*
+*.tfvars
